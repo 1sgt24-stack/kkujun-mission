@@ -420,6 +420,7 @@ select{appearance:auto}
 .onboard{align-items:flex-start}
 .ob-in{width:100%;max-width:560px;background:var(--surface);color:var(--ink);border-radius:16px;padding:22px;display:grid;gap:14px;margin-top:4vh}
 .ob-in h2{font-size:24px}
+.ms-h h3{word-break:keep-all;min-width:0}
 .ob-steps{display:flex;gap:6px;flex-wrap:wrap}
 .ob-steps span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
 .ob-steps span.on{background:var(--accent);color:#fff}
@@ -686,7 +687,7 @@ label.inline{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:
 <script>
 /* ===== 꾸준 미션 ===== */
 const FIREBASE_CONFIG = {apiKey:"AIzaSyCkhAvh3aGFJGyMz45iBtwA_okUL1NTTtQ",authDomain:"kkujun-mission.firebaseapp.com",projectId:"kkujun-mission",storageBucket:"kkujun-mission.firebasestorage.app",messagingSenderId:"155293424289",appId:"1:155293424289:web:a16352c8fed8cb5405aee0"};
-const APP_VERSION="20261205-155724";
+const APP_VERSION="20261205-170501";
 
 /* ===== 종목 정의 ===== */
 const SPORTS={
@@ -819,6 +820,7 @@ function challenges(D){
   const s=sumRange(D,addDays(today(),-55),today()), b4=sumRange(D,addDays(today(),-27),today()), out=[];
   for(const k of distOn()){const S=SPORTS[k], v=s.max[k]||0, t=NEXT[k](v), closed=k==="swim"&&((prof.pool||{}).closedMonths||[]).includes(today().getMonth()+1);
     out.push({k,n:`한 번에 ${S.n}`,col:S.col,val:v,target:t,u:k==="swim"?"m":"km",txt:closed?`휴장 중 · 재개 후 ${t.toLocaleString()}m 도전`:k==="swim"?`한 번에 ${t.toLocaleString()}m 수영`:`한 번에 ${fmt(t,1)}km ${S.n}`});}
+  if(has("weight")){const g=weekGoal("weight"),w4=b4.weight,t=Math.min(g*4+4,Math.max(g*4,w4+1));out.push({k:"weight",n:"4주 웨이트",col:"var(--weight)",val:w4,target:t,u:"회",txt:`4주 안에 웨이트 ${t}회`,done:w4>=g*4+4})}
   if(has("run")&&has("bike")){const t=Math.min(4,b4.brick+1);out.push({k:"brick",n:"브릭",col:"var(--warn)",val:b4.brick,target:t,u:"회",txt:`4주 안에 브릭 ${t}회`,done:b4.brick>=4})}
   return out;
 }
@@ -988,6 +990,19 @@ function renderHero(){
     $("#heroCard").innerHTML=`<p class="eyebrow" style="color:rgba(255,255,255,.75)">이번 주</p><div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="dday">${wk.nDone}/${wk.total}</span><span style="font-size:14px;opacity:.85">미션 달성</span></div>
       <div class="row"><span>올해 운동한 날</span><b>${Object.keys(D).filter(k=>k.startsWith(String(YEAR()))&&D[k].any).length}일</b></div><div class="row"><span>메인 대회</span><b><a href="#settings" style="color:#FFB07E">정하기 ›</a></b></div>`;}
 }
+/* 웨이트만 하는 경우: 올해 횟수와 '지금쯤 했어야 할 횟수' */
+function weightSeasonCard(){
+  if(!has("weight"))return "";
+  const Y=YEAR(),t=today(),ys=ymd(new Date(Y,0,1)),done=logs.filter(l=>l.weight&&(l.date||"")>=ys&&l.date<=ymd(t)).length;
+  const start=firstDay(),from=start.getFullYear()===Y?start:new Date(Y,0,1),wks=Math.max(1,Math.ceil((t-weekStart(from))/(7*864e5)));
+  const g=weekGoal("weight"),should=g*wks,yearGoal=g*52,pct=Math.min(100,done/yearGoal*100),sp=Math.min(100,should/yearGoal*100),diff=done-should;
+  const chip=diff>=0?`<span class="chip good">페이스 유지</span>`:diff>=-g?`<span class="chip warn">조금 뒤처짐</span>`:`<span class="chip bad">많이 뒤처짐</span>`;
+  return `<article class="disc"><div class="photo" style="background:color-mix(in srgb, var(--weight) 22%, var(--surface))"><span class="d-ic">🏋️</span><span>웨이트</span></div>
+    <div class="body"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${chip}<span class="num" style="font-size:22px;font-weight:700;color:var(--weight)">${fmt(pct,0)}%</span></div>
+    <div class="big"><span class="v num">${done}</span><span class="g">/ 연 ${yearGoal}회 (주 ${g}회)</span></div>
+    <div class="bar"><i style="width:${pct}%;background:var(--weight)"></i><span class="pace" style="left:${sp}%"></span></div>
+    <dl class="kv"><dt>시작 후 ${wks}주 기준</dt><dd>${should}회</dd><dt>오늘 기준 차이</dt><dd style="color:${diff<0?'var(--bad)':'var(--good)'}">${diff>=0?'+':'-'}${Math.abs(diff)}회</dd></dl></div></article>`;
+}
 function renderSeason(){
   const Y=YEAR(), mt=monthTotals(Y), t=today(), yS=new Date(Y,0,1), yE=new Date(Y,11,31);
   $("#seasonEyebrow").textContent=`${Y} Season`;
@@ -1003,10 +1018,24 @@ function renderSeason(){
       <div class="bar"><i style="width:${Math.min(100,pct)}%;background:${S.col}"></i><span class="pace" style="left:${sp}%"></span></div>
       <dl class="kv"><dt>남은 거리</dt><dd>${fmtU(k,Math.max(0,goal-total))}</dd>
       <dt>오늘 기준 차이</dt><dd style="color:${behind>0?'var(--bad)':'var(--good)'}">${behind>0?'-':'+'}${fmtU(k,Math.abs(behind))}</dd>
-      <dt>남은 ${left}일 동안 주당</dt><dd>${fmtU(k,left?Math.max(0,goal-total)/(left/7):0)}</dd></dl></div></article>`}).join("")||`<p class="muted">설정에서 거리 종목을 하나 이상 골라 주세요.</p>`;
+      <dt>남은 ${left}일 동안 주당</dt><dd>${fmtU(k,left?Math.max(0,goal-total)/(left/7):0)}</dd></dl></div></article>`}).join("")||weightSeasonCard()||`<p class="muted">설정에서 거리 종목을 하나 이상 골라 주세요.</p>`;
+}
+/* 거리 종목이 없을 때: 월별 운동 횟수 막대 */
+function countChart(){
+  $("#chartTabs").innerHTML="";const h=document.querySelector("#chart")?.closest(".panel")?.querySelector("h3");if(h)h.textContent="월별 운동 횟수";
+  const Y=YEAR(),cnt=Array(12).fill(0),pv=Array(12).fill(0);
+  for(const l of logs){if(!l.date)continue;const y=+l.date.slice(0,4),m=+l.date.slice(5,7)-1;const any=l.weight||SPORT_ORDER.some(k=>k!=="weight"&&+l[k]>0);if(!any)continue;if(y===Y)cnt[m]++;else if(y===Y-1)pv[m]++}
+  const W=720,H=240,L=36,R=12,T=16,B=34,iw=W-L-R,ih=H-T-B,goalM=weekGoal("weight")*52/12,top=Math.max(4,Math.ceil(Math.max(goalM,...cnt,...pv)*1.15/2)*2),y=v=>T+ih-(v/top)*ih,bw=iw/12,nowM=today().getMonth();
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 운동 횟수">`;
+  for(let v=0;v<=top;v+=Math.max(1,Math.round(top/4))) s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)" font-family="Barlow Condensed,sans-serif">${v}</text>`;
+  cnt.forEach((v,i)=>{const x=L+i*bw+bw*.18,w=bw*.64;if(v>0)s+=`<rect x="${x}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" rx="3" fill="var(--weight)" opacity="${i===nowM?1:.75}"><title>${i+1}월 ${v}회</title></rect><text x="${x+w/2}" y="${y(v)-5}" text-anchor="middle" font-size="12" fill="var(--ink)" font-family="Barlow Condensed,sans-serif">${v}</text>`;
+    s+=`<text x="${L+i*bw+bw/2}" y="${H-12}" text-anchor="middle" font-size="12" fill="${i===nowM?'var(--ink)':'var(--muted)'}">${i+1}월</text>`});
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(goalM)}" y2="${y(goalM)}" stroke="var(--accent)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(goalM)-6}" text-anchor="end" font-size="12" fill="var(--accent)">목표 월 ${Math.round(goalM)}회</text></svg>`;
+  $("#chart").innerHTML=s;
 }
 function renderChart(){
-  const ks=distOn(); if(!ks.length){$("#chart").innerHTML="";$("#chartTabs").innerHTML="";return}
+  const ks=distOn(); if(!ks.length){countChart();return}
+  {const h=document.querySelector("#chart")?.closest(".panel")?.querySelector("h3");if(h)h.textContent="월별 거리";}
   if(!ks.includes(curDisc)) curDisc=ks[0];
   $("#chartTabs").innerHTML=ks.map(k=>`<button class="tab" type="button" data-d="${k}" aria-pressed="${k===curDisc}">${SPORTS[k].n}</button>`).join("");
   const k=curDisc, S=SPORTS[k], Y=YEAR(), cur=monthTotals(Y)[k], prev=monthTotals(Y-1)[k], goalM=(prof.annual[k]||0)/12;
