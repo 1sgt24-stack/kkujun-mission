@@ -156,6 +156,34 @@ td.d{font-weight:700;white-space:nowrap}
 .pips b.on{border-color:transparent}
 
 /* race */
+.ye-bigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ye-big{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px}
+.ye-big b{font-size:48px;font-weight:700;line-height:1}.ye-big b small{font-size:18px;color:var(--muted);margin-left:4px;font-weight:600}
+.ye-cmp{font-size:13px;color:var(--muted)}.ye-big .ye-cmp b{font-size:inherit;font-family:var(--f-body);font-weight:700;line-height:inherit}
+.ye-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.ye-tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:2px;align-content:start;min-width:0}
+.ye-ic{font-size:22px}.ye-l{font-size:12.5px;color:var(--muted)}.ye-tile b{font-size:20px;line-height:1.25}
+.ye-tile small{font-size:12px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.ye-row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:end;margin-top:10px}
+.ye-rl{font-size:12.5px;color:var(--muted);padding-bottom:2px}
+.ye-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:56px;align-items:end}
+.ye-bars span{display:block;height:var(--h);background:var(--c);opacity:.55;border-radius:3px 3px 0 0}
+.ye-bars span.top{opacity:1}
+.ye-ml{height:auto}.ye-ml i{font-style:normal;font-size:11px;color:var(--muted);text-align:center;font-family:var(--f-num)}
+@media (max-width:760px){.ye-bigs{grid-template-columns:minmax(0,1fr)}.ye-big b{font-size:40px}.ye-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pr-total{font-weight:700;font-size:52px;line-height:1;color:var(--ink)}
+.pr-vs{display:grid;justify-items:end;gap:6px;font-size:14px;color:var(--muted)}
+.pr-vs b{font-size:20px;color:var(--ink)}
+.pr-rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.pr-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto 64px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr-row .dot{width:10px;height:10px;border-radius:50%}
+.pr-n{display:grid;gap:2px;min-width:0}.pr-n small{font-size:12px;color:var(--muted);line-height:1.4}
+.pr-v{display:grid;justify-items:end;font-size:20px;font-weight:600;line-height:1.1}.pr-v small{font-size:11.5px;color:var(--muted);font-family:var(--f-body);font-weight:400}
+.pr-g{text-align:right;font-size:18px;font-weight:600}
+.pr-tip{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:13.5px;line-height:1.55}
+.season-note{margin:4px 0 12px;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:13.5px;line-height:1.55}
+.season-note b{color:var(--accent)}
 .split-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:760px){.split-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .split{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px}
@@ -344,6 +372,23 @@ select{appearance:auto}
 .nb b{font-size:14px;display:block;margin-bottom:4px}
 .nb small{font-size:12px;color:var(--muted);display:block;margin-top:4px}
 .nb .medal{width:44px;height:44px;font-size:24px;flex:none;filter:grayscale(.6);opacity:.8}
+.bcat{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-top:10px}
+.bcat>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.bcat>summary::-webkit-details-marker{display:none}
+.bcat>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;flex:none;transition:transform .2s}
+.bcat[open]>summary::after{transform:rotate(-135deg)}
+.bcat-ic{font-size:22px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);flex:none}
+.bcat-t{display:grid;gap:2px;min-width:0}
+.bcat-t b{font-size:15px}
+.bcat-t small{font-size:12px;color:var(--muted)}
+.tchips{display:flex;gap:4px;flex-wrap:wrap}
+.tchip{font-size:11px;padding:1px 7px;border-radius:99px;font-weight:600;background:var(--surface-2);color:var(--ink)}
+.tchip.diamond{background:#DDF1FA;color:#0E5D7A}.tchip.gold{background:#FBEFC8;color:#7A5A00}.tchip.silver{background:#E8ECEF;color:#45525B}.tchip.bronze{background:#F4E2D4;color:#7A4520}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tchip{filter:brightness(.85)}}
+.bcat-body{padding:0 14px 14px}
+.bsub{font-size:12.5px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+.bnext{font-size:13px;color:var(--muted);margin:2px 0 4px;line-height:1.5;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
+.bnext b{color:var(--ink);font-weight:600}
 .badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .medal.t-bronze{box-shadow:0 0 0 3px #C88A5A}
 .medal.t-silver{box-shadow:0 0 0 3px #A9B4BC}
@@ -641,7 +686,7 @@ label.inline{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:
 <script>
 /* ===== 꾸준 미션 ===== */
 const FIREBASE_CONFIG = {apiKey:"AIzaSyCkhAvh3aGFJGyMz45iBtwA_okUL1NTTtQ",authDomain:"kkujun-mission.firebaseapp.com",projectId:"kkujun-mission",storageBucket:"kkujun-mission.firebasestorage.app",messagingSenderId:"155293424289",appId:"1:155293424289:web:a16352c8fed8cb5405aee0"};
-const APP_VERSION="20261202-145229";
+const APP_VERSION="20261205-155724";
 
 /* ===== 종목 정의 ===== */
 const SPORTS={
@@ -1004,6 +1049,30 @@ function renderReport(){
   const diffs=distOn().map(k=>({k,d:cur[k][m]-prv[k][pm]})), up=diffs.filter(x=>x.d>.05).sort((a,b)=>b.d-a.d)[0], dn=diffs.filter(x=>x.d<-.05).sort((a,b)=>a.d-b.d)[0];
   $("#repSum").textContent=(up?`지난달보다 ${SPORTS[up.k].ga} ${fmt(up.d,1)}km 늘었어요.`:"")+(dn?` ${up?SPORTS[dn.k].nn:"지난달보다 "+SPORTS[dn.k].ga} ${fmt(-dn.d,1)}km 줄었어요${isNow?' (아직 진행 중)':''}.`:"")+(!up&&!dn?(sm.days?"지난달과 비슷해요.":"이 달은 아직 기록이 없어요."):"");
 }
+/* 획득 배지를 종목·꾸준함으로 묶어서 보여 줌 */
+const bSubOf=id=>{const h=id.split("-")[0];const m=h.match(/^y([a-z]+)\d{4}$/);return m?"y"+m[1]:h};
+function badgeCatList(){
+  const L=distOn().map(k=>({k,ic:SPORTS[k].ic,n:SPORTS[k].n,subs:[[k+"1",`한 번에 ${SPORTS[k].n} 거리`],[k+"T","누적 거리"],["y"+k,"연간 목표"]]}));
+  if(has("weight"))L.push({k:"weight",ic:"🏋️",n:"웨이트",subs:[["wt","웨이트 횟수"]]});
+  if(has("run")&&has("bike"))L.push({k:"brick",ic:"⚡",n:"브릭",subs:[["brick","브릭 훈련"]]});
+  L.push({k:"habit",ic:"🔗",n:"꾸준함",subs:[["days","운동한 날"],["streak","연속 미션"],["allc","주간 미션 올클리어"],["care","관리 미션"]]});
+  return L;
+}
+const TORD={diamond:0,gold:1,silver:2,bronze:3};
+let bcatOpen={};try{bcatOpen=JSON.parse(localStorage.getItem("kkujun-bcat")||"{}")}catch(e){}
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("bcat"))return;bcatOpen[d.dataset.k]=d.open;try{localStorage.setItem("kkujun-bcat",JSON.stringify(bcatOpen))}catch(e){}},true);
+function badgeCats(got,next,fN){
+  return badgeCatList().map(c=>{
+    const keys=c.subs.map(x=>x[0]),mine=got.filter(b=>keys.includes(bSubOf(b.id)));
+    const nx=next.filter(b=>keys.includes(bSubOf(b.id))&&b.cur<b.thr).sort((a,b)=>b.cur/b.thr-a.cur/a.thr)[0];
+    const tc={};mine.forEach(b=>tc[b.tier]=(tc[b.tier]||0)+1);
+    const chips=["diamond","gold","silver","bronze"].filter(t=>tc[t]).map(t=>`<span class="tchip ${t}">${TIER_KO[t]} ${tc[t]}</span>`).join("");
+    const latest=mine.map(b=>b.d).sort().pop();
+    const body=c.subs.map(([sk,sn])=>{const L=mine.filter(b=>bSubOf(b.id)===sk).sort((a,b)=>b.d.localeCompare(a.d)||TORD[a.tier]-TORD[b.tier]);if(!L.length)return "";
+      return `<p class="bsub">${sn} · ${L.length}개</p><div class="badge-grid">${L.map(x=>`<div class="badge on t-${x.tier}" title="${esc(x.n)}"><span class="medal t-${x.tier}">${x.ic}</span><b>${esc(x.n)}</b><small>${esc(x.d.replace(/-/g,'.'))} · ${TIER_KO[x.tier]}</small></div>`).join("")}</div>`}).join("");
+    return `<details class="bcat" data-k="${c.k}"${bcatOpen[c.k]?" open":""}><summary><span class="bcat-ic">${c.ic}</span><span class="bcat-t"><b>${c.n} <span class="muted" style="font-weight:500">${mine.length}개</span></b><span class="tchips">${chips||'<small>아직 없음</small>'}</span>${latest?`<small>최근 획득 ${latest.replace(/-/g,'.')}</small>`:""}</span></summary>
+      <div class="bcat-body">${nx?`<p class="bnext">다음 목표 <b>${esc(nx.n)}</b> · ${Math.round(nx.cur/nx.thr*100)}% (${fN(nx.cur,nx.unit)}/${fN(nx.thr,nx.unit)}${nx.unit})</p>`:""}${body||'<p class="muted" style="margin:8px 0 0">아직 받은 배지가 없어요.</p>'}</div></details>`}).join("");
+}
 function renderMissions(){
   const D=DT, hist=missionHistory(D), wk=hist[hist.length-1]||weekMissions(D,weekStart(today()));
   const careN=Object.values(checks).filter(c=>c&&c.done).length, st=streaks(D,hist), xp=sum(hist.map(h=>h.xp))+careN*5, lv=Math.floor(xp/XP_PER_LEVEL), into=xp-lv*XP_PER_LEVEL;
@@ -1022,12 +1091,11 @@ function renderMissions(){
     return `<div class="ms ${x.done?'done':''}"><div class="ms-h"><span class="dot" style="background:${x.col}"></span><h3>${x.n} ${tv}</h3>${x.done?'<span class="chip good">달성</span>':''}</div>${bar(x.val/x.target*100,x.col)}<div class="ms-v"><b class="num">${vv}</b><span class="muted">/ ${tv}</span></div><p class="muted ms-why">${why}</p></div>`}).join("")||`<p class="muted">설정에서 종목을 골라 주세요.</p>`;
   const ch=challenges(D);
   $("#challenges").innerHTML=ch.map(c=>`<div class="ms ${c.done?'done':''}"><div class="ms-h"><span class="dot" style="background:${c.col}"></span><h3>${esc(c.n)}</h3>${c.done?'<span class="chip good">최고 단계</span>':''}</div><p class="ms-goal">${esc(c.txt)}</p>${bar(c.val/c.target*100,c.col)}<p class="muted ms-why">최근 ${c.u==="회"?"4주":"8주"} 최고 ${c.u==="m"?Math.round(c.val).toLocaleString():fmt(c.val,c.u==="회"?0:1)}${c.u}</p></div>`).join("");
-  const bb=badgeBook(D,hist), got=bb.earned, shown=badgeAll?got:got.slice(0,12);
+  const bb=badgeBook(D,hist), got=bb.earned;
   const fN=(v,u)=>u==="m"?Math.round(v).toLocaleString():u==="km"?fmt(v,v<100?1:0):Math.floor(v).toLocaleString();
   $("#badgeCount").textContent=`획득 ${got.length}개 · 달성하면 다음 단계가 자동으로 생겨요`;
   $("#badges").innerHTML=`<h4 class="bd-h">다음 배지</h4><div class="next-badges">${bb.next.slice(0,8).map(x=>`<div class="nb"><span class="medal t-${x.tier}">${x.ic}</span><div><b>${esc(x.n)}</b>${bar(x.cur/x.thr*100,"var(--accent)")}<small>${fN(x.cur,x.unit)} / ${fN(x.thr,x.unit)}${x.unit} · ${TIER_KO[x.tier]}</small></div></div>`).join("")}</div>
-    <h4 class="bd-h">획득한 배지 <small>${got.length}개</small></h4><div class="badge-grid">${shown.map(x=>`<div class="badge on" title="${esc(x.n)}"><span class="medal t-${x.tier}">${x.ic}</span><b>${esc(x.n)}</b><small>${esc(x.d.replace(/-/g,'.'))} · ${TIER_KO[x.tier]}</small></div>`).join("")||'<p class="muted">첫 기록을 남기면 첫 배지를 받아요.</p>'}</div>
-    ${got.length>12?`<button class="btn ghost sm" type="button" id="badgeMore" style="margin-top:10px">${badgeAll?'접기':`전체 ${got.length}개 보기`}</button>`:''}`;
+    <h4 class="bd-h">획득한 배지 <small>${got.length}개${got.length?" · 눌러서 펼치기":""}</small></h4>${got.length?badgeCats(got,bb.next,fN):'<p class="muted">첫 기록을 남기면 첫 배지를 받아요.</p>'}`;
   const sig={wk:wk.list.filter(x=>x.done).map(x=>x.k),ch:ch.map(c=>c.target),badges:got.map(x=>x.id),names:Object.fromEntries(got.map(x=>[x.id,x.n])),lv};
   if(logsLoaded&&prevMs&&Date.now()-justSaved<10000){const msg=[];
     sig.wk.filter(k=>!prevMs.wk.includes(k)).forEach(k=>msg.push(`이번 주 ${SPORTS[k].n} 미션 달성!`));
@@ -1084,9 +1152,13 @@ function renderYears(){
   const ys=[...new Set(logs.map(l=>+((l.date||"").slice(0,4))).filter(Boolean))].sort((a,b)=>b-a);
   $("#years").innerHTML=ys.map(y=>{const t=monthTotals(y);return `<div class="year"><span class="y num">${y}</span><div class="muted" style="font-size:13px">${y===YEAR()?"진행 중":"한 해 기록"}</div><dl>${distOn().map(k=>`<dt style="color:${SPORTS[k].col}">${SPORTS[k].n}</dt><dd>${fmtU(k,sum(t[k]))}</dd>`).join("")}</dl></div>`}).join("");
 }
+/* 사진 연도: 설명에 연도가 적혀 있으면(예: "2018년 통영", "18년 통영") 그 연도, 없으면 사진 날짜 */
+function capYear(c){c=c||"";const nowY=new Date().getFullYear();let m=c.match(/(?:^|\D)((?:19|20)\d{2})(?=\D|$)/);if(m&&+m[1]<=nowY+1)return m[1];
+  m=c.match(/(?:^|[^\d])(\d{2})\s*년/);if(m){const y=2000+ +m[1];return String(y<=nowY?y:y-100)}return null}
+const photoYear=p=>capYear(p.caption)||(p.date||p.createdAt||"").slice(0,4)||"날짜 없음";
 function renderGallery(){
-  const fig=p=>`<figure role="button" tabindex="0" data-photo="${esc(p.id)}"><img src="${p.data}" alt="${esc(p.caption||'사진')}" loading="lazy"><figcaption>${esc(p.caption||'')}${p.date?`<small>${esc(p.date.replace(/-/g,'.'))}</small>`:''}</figcaption></figure>`;
-  const groups={}; for(const p of photos){const y=(p.date||p.createdAt||"").slice(0,4)||"날짜 없음";(groups[y]=groups[y]||[]).push(p)}
+  const fig=p=>{const cy=capYear(p.caption),showD=p.date&&(!cy||p.date.slice(0,4)===cy);return `<figure role="button" tabindex="0" data-photo="${esc(p.id)}"><img src="${p.data}" alt="${esc(p.caption||'사진')}" loading="lazy"><figcaption>${esc(p.caption||'')}${showD?`<small>${esc(p.date.replace(/-/g,'.'))}</small>`:''}</figcaption></figure>`};
+  const groups={}; for(const p of photos){const y=photoYear(p);(groups[y]=groups[y]||[]).push(p)}
   const years=Object.keys(groups).sort((a,b)=>b.localeCompare(a));
   for(const y of years) groups[y].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||"").localeCompare(a.createdAt||""));
   if(galYear!=="all"&&!groups[galYear]) galYear="all";
@@ -1184,7 +1256,6 @@ document.addEventListener("click",async e=>{
   const p=e.target.closest("[data-photo]"); if(p){openSheet("view",p.dataset.photo);return}
   const d=e.target.closest("[data-d]"); if(d){curDisc=d.dataset.d;renderChart();return}
   const gy=e.target.closest("[data-gy]"); if(gy){galYear=gy.dataset.gy;renderGallery();return}
-  if(e.target.closest("#badgeMore")){badgeAll=!badgeAll;renderMissions();return}
   const c=e.target.closest("[data-care]"); if(c){ if(!uref) return;
     const k=ymd(today()), ref=uref.collection("checks").doc(k), was=checks[k]&&checks[k].done&&checks[k].kind===c.dataset.care; c.disabled=true; justSaved=Date.now();
     try{ if(was){await settle(ref.delete());toast("완료를 취소했어요")} else {await settle(ref.set({kind:c.dataset.care,title:c.dataset.title,done:true,at:new Date().toISOString()}));toast("🎉 오늘의 미션 완료! +5점")} }catch(err){toast("저장하지 못했어요");c.disabled=false} }
@@ -1239,9 +1310,36 @@ $("#setForm").addEventListener("submit",async e=>{
 /* ===== 사진 ===== */
 const MAX_PHOTOS=20, MAX_TOTAL=300;
 let pending=[], preparing=0;
-async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});let max=1280;
-  for(let t=0;t<6;t++){const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    for(const q of [.8,.7,.6]){const d=c.toDataURL("image/jpeg",q);if(d.length<700000)return d}max=Math.round(max*.8)}throw new Error("big")}finally{URL.revokeObjectURL(url)}}
+/* 고해상도 사진은 열 때부터 줄여서 읽음 (휴대폰 메모리 부족 방지) */
+async function loadScaled(file,max){
+  let err1=null;
+  if(window.createImageBitmap){try{let bm=await createImageBitmap(file,{resizeWidth:max,resizeQuality:"high",imageOrientation:"from-image"});
+    if(bm.height>max){bm.close&&bm.close();bm=await createImageBitmap(file,{resizeHeight:max,resizeQuality:"high",imageOrientation:"from-image"})}return bm}catch(e){err1=e}}
+  const url=URL.createObjectURL(file);
+  try{return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("decode"+(err1?": "+(err1.message||err1.name):"")));i.src=url})}
+  finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
+}
+async function shrink(file){let max=1280;
+  for(let t=0;t<6;t++){const img=await loadScaled(file,max),w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,sc=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));c.getContext("2d").drawImage(img,0,0,c.width,c.height);img.close&&img.close();
+    for(const q of [.8,.7,.6]){const d=c.toDataURL("image/jpeg",q);if(d.length>100&&d.length<700000)return d}c.width=c.height=0;max=Math.round(max*.8)}
+  throw new Error("too_big")}
+const isHeic=f=>/hei[cf]/i.test(f.type||"")||/\.(heic|heif)$/i.test(f.name||"");
+async function heicToJpeg(f){
+  if(!window.heic2any)await new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";sc.onload=res;sc.onerror=()=>rej(new Error("heic_lib"));document.head.appendChild(sc)});
+  const out=await window.heic2any({blob:f,toType:"image/jpeg",quality:.9});return Array.isArray(out)?out[0]:out}
+async function sniff(f){try{const b=new Uint8Array(await f.slice(0,32).arrayBuffer()),asc=String.fromCharCode(...b.slice(4,12)),hex=[...b.slice(0,12)].map(x=>x.toString(16).padStart(2,"0")).join("");
+  let kind="?";if(b[0]===0xFF&&b[1]===0xD8)kind="jpeg";else if(b[0]===0x89&&b[1]===0x50)kind="png";else if(/^ftyp(hei|hev|mif|msf|avi)/.test(asc))kind=/avi/.test(asc)?"avif":"heic";else if(b[0]===0x52&&b[1]===0x49)kind="webp";
+  return {kind,hex}}catch(e){return {kind:"?",hex:""}}}
+async function viaDataUrl(f,max){const url=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(f)});
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("decode2"));i.src=url});
+  const sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.78)}
+async function prepPhoto(f){const sn=await sniff(f);
+  if(sn.kind==="heic"||isHeic(f)){try{return await shrink(await heicToJpeg(f))}catch(e){const er=new Error("heic");er.sn=sn;throw er}}
+  try{return await shrink(f)}catch(e){
+    try{const d=await viaDataUrl(f,1280);if(d.length<700000)return d}catch(e2){}
+    try{return await shrink(await heicToJpeg(f))}catch(e3){}
+    e.sn=sn;throw e}}
 async function exifDate(file){try{const buf=await file.slice(0,262144).arrayBuffer(),v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return null;let o=2;
   while(o+4<v.byteLength){const mk=v.getUint16(o),len=v.getUint16(o+2);
     if(mk===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,g16=x=>v.getUint16(x,le),g32=x=>v.getUint32(x,le);
@@ -1258,14 +1356,24 @@ $("#pFile").addEventListener("change",async()=>{let files=[...$("#pFile").files]
   const room=Math.min(MAX_PHOTOS-pending.length,MAX_TOTAL-photos.length-pending.length);
   if(room<=0){$("#pStatus").textContent=photos.length+pending.length>=MAX_TOTAL?`사진은 한 사람당 ${MAX_TOTAL}장까지 저장할 수 있어요.`:`한 번에 ${MAX_PHOTOS}장까지 올릴 수 있어요.`;return}
   const skipped=Math.max(0,files.length-room);files=files.slice(0,room);let failed=0;preparing+=files.length;renderPending();$("#pStatus").textContent="사진 준비 중…";
-  for(const f of files){try{const dt=await exifDate(f);pending.push({data:await shrink(f),date:dt})}catch(err){failed++}preparing--;renderPending()}
-  $("#pStatus").textContent=`${pending.length}장 선택됨`+(failed?` · ${failed}장은 열 수 없어 뺐어요`:"")+(skipped?` · ${skipped}장은 개수 제한으로 뺐어요`:"");});
+  let heicFail=0,bigFail=0,lastInfo="";
+  for(const f0 of files){let f=f0;try{
+      /* 휴대폰 갤러리 파일은 여러 번 나눠 읽으면 깨지는 경우가 있어, 한 번에 통째로 읽어 복사한 뒤 사용 */
+      try{f=new File([await f0.arrayBuffer()],f0.name||"photo.jpg",{type:f0.type||"image/jpeg"})}catch(re){throw new Error("read: "+(re.message||re.name))}
+      const dt=await exifDate(f);pending.push({data:await prepPhoto(f),date:dt})}
+    catch(err){failed++;if(isHeic(f)||(err&&err.sn&&err.sn.kind==="heic"))heicFail++;else if(err&&err.message==="too_big")bigFail++;
+      lastInfo=`${f0.type||"형식 모름"}, ${(f0.size/1048576).toFixed(1)}MB${err&&err.sn?`, 실제 ${err.sn.kind} ${err.sn.hex}`:""}${err&&err.message?", "+err.message.slice(0,40):""}`;console.warn("photo prep",f0.name,err)}
+    preparing--;renderPending()}
+  const why=heicFail?" (고효율 HEIC 사진이에요. 카메라 설정에서 '고효율 사진'을 끄거나 갤러리에서 JPG로 저장해 다시 골라 주세요)":bigFail?" (사진이 너무 커요)":failed?` (사진을 열지 못했어요 · ${lastInfo})`:"";
+  $("#pStatus").textContent=`${pending.length}장 선택됨`+(failed?` · ${failed}장은 열 수 없어 뺐어요${why}`:"")+(skipped?` · ${skipped}장은 개수 제한으로 뺐어요`:"");});
 $("#photoForm").addEventListener("submit",async e=>{e.preventDefault();if(!uref)return;
   if(preparing){$("#pStatus").textContent="사진 준비가 끝나면 다시 눌러 주세요.";return} if(!pending.length){$("#pStatus").textContent="사진을 먼저 골라 주세요.";return}
   const cap=$("#pCap").value.trim(),date=$("#pDate").value||ymd(today()),base=Date.now(),total=pending.length;$("#pSave").disabled=true;let done=0,queued=false;
   try{for(let i=0;i<total;i++){$("#pStatus").textContent=`올리는 중 ${i+1}/${total}`;const x=await settle(uref.collection("photos").doc(uid()).set({data:pending[i].data,caption:cap,date:pending[i].date||date,createdAt:new Date(base+i).toISOString()}));if(x==="queued")queued=true;done++}
     pending=[];renderPending();closeSheet();toast(queued?`${total}장을 기기에 저장했어요 · 연결되면 자동으로 올라가요`:`사진 ${total}장을 올렸어요`)}
-  catch(err){pending=pending.slice(done);renderPending();$("#pStatus").textContent=`${done}장 올리고 ${pending.length}장은 못 올렸어요. 다시 눌러 주세요.`}finally{$("#pSave").disabled=false}});
+  catch(err){pending=pending.slice(done);renderPending();const code=(err&&(err.code||err.message))||"";
+    const why=/permission/.test(code)?"저장 권한이 없어요.":/resource-exhausted|quota/.test(code)?"무료 사용량(저장 용량 또는 하루 한도)을 넘었어요.":/invalid-argument|too large|exceeds/i.test(code)?"사진 크기가 저장 한도를 넘었어요.":/unavailable|network/.test(code)?"인터넷 연결이 불안정해요.":(code?`오류: ${code}`:"");
+    $("#pStatus").textContent=`${done}장 올리고 ${pending.length}장은 못 올렸어요. ${why} 다시 눌러 주세요.`}finally{$("#pSave").disabled=false}});
 $("#pvSave").addEventListener("click",async e=>{const b=e.currentTarget;if(!uref)return;b.disabled=true;
   try{await settle(uref.collection("photos").doc(b.dataset.id).update({caption:$("#pvCapIn").value.trim(),date:$("#pvDateIn").value||ymd(today())}));closeSheet();toast("사진 정보를 바꿨어요")}catch(err){$("#pvStatus").textContent="저장하지 못했어요."}finally{b.disabled=false}});
 $("#pvDel").addEventListener("click",async e=>{const b=e.currentTarget;if(!armed(b)||!uref)return;b.disabled=true;
@@ -1343,5 +1451,472 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("focus",checkUpdate); setInterval(checkUpdate,30*60*1000); setTimeout(checkUpdate,3000);
 
 </script>
+<!-- ===== 음성 비서 ===== -->
+<style>
+#app[hidden]~.mic-fab,#app[hidden]~.vpanel{display:none!important}
+.mic-fab{position:fixed;right:16px;bottom:24px;z-index:30;width:56px;height:56px;border-radius:50%;border:0;background:var(--sea);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,80,106,.35);cursor:pointer}
+.mic-fab svg{width:26px;height:26px}
+@media (max-width:760px){.mic-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:14px;width:52px;height:52px}}
+.vpanel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:45;width:min(520px,calc(100% - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+@media (min-width:761px){.vpanel{bottom:96px}}
+.vp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.vp-dot{width:12px;height:12px;border-radius:50%;background:var(--muted);flex:none}
+.vpanel.listening .vp-dot{background:#E5484D;animation:vpPulse 1s ease-in-out infinite}
+@keyframes vpPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.vpanel.listening .vp-dot{animation:none}}
+.vp-state{font-size:13px;color:var(--muted);flex:1}
+.vp-x{border:0;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
+.vp-heard{font-size:15px;color:var(--muted);min-height:1.4em;margin:0 0 6px}
+.vp-heard:not(:empty)::before{content:"“"}.vp-heard:not(:empty)::after{content:"”"}
+.vp-say{font-size:17px;line-height:1.5;margin:0;white-space:pre-line}
+.vp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.vp-acts .btn{padding:9px 14px;font-size:14px}
+.vp-acts .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.vp-help{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:4px}
+.vp-help li::before{content:"🎤 "}
+</style>
+<button type="button" class="mic-fab" id="micFab" aria-label="음성 비서"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<div class="vpanel" id="vPanel" hidden role="dialog" aria-label="음성 비서">
+  <div class="vp-top"><span class="vp-dot"></span><span class="vp-state" id="vState">듣고 있어요…</span><button type="button" class="vp-x" id="vClose" aria-label="닫기">×</button></div>
+  <p class="vp-heard" id="vHeard"></p>
+  <p class="vp-say" id="vSay" aria-live="polite"></p>
+  <div class="vp-acts" id="vActs"></div>
+</div>
+<script>
+(function(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const P=$("#vPanel"),ST=$("#vState"),HE=$("#vHeard"),SAY=$("#vSay"),ACT=$("#vActs");
+let rec=null,listening=false,pendingSave=null,lastVoiceId=null,expectYes=false;
+const HELP=["오늘 걷기 5킬로 기록해 줘","어제 달리기 5킬로 공원에서 친구랑 했어","등산 8킬로 3시간 북한산","오늘 미션 뭐야?","이번 주 얼마나 했어?","이번 달 걷기 얼마나 했어?","지난달이랑 비교해 줘","가장 가능성 높은 배지는?","배지 몇 개 받았어?","지금 부족한 부분이 뭐야?","마지막으로 운동한 게 언제야?","대회 며칠 남았어?","방금 기록 취소해 줘","목소리 바꿔 줘"];
+
+/* ---------- 말하기 ---------- */
+/* 목소리 설정 (이 기기에만 저장) */
+const VKEY="kkujun-voice";
+let VS={name:"",rate:1.05,pitch:1,mute:false};
+try{VS={...VS,...JSON.parse(localStorage.getItem(VKEY)||"{}")}}catch(e){}
+const saveVS=()=>{try{localStorage.setItem(VKEY,JSON.stringify(VS))}catch(e){}};
+const koVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang))}catch(e){return []}};
+function pickVoice(){const L=koVoices();return L.find(v=>v.name===VS.name)||L.find(v=>v.localService)||L[0]||null}
+function voiceLabel(v,i){let n=v.name.replace(/Microsoft|Google|Samsung|Android|Online|\(Natural\)|Korean|Korea|한국의|한국어|\(대한민국\)|-|ko-KR|ko_KR/gi," ").replace(/female|woman/gi,"여성").replace(/male|man/gi,"남성").replace(/\s+/g," ").trim();
+  return `목소리 ${i+1}${n?` · ${n}`:""}${v.localService?"":" (인터넷 필요)"}`}
+function settings(){
+  try{speechSynthesis.cancel()}catch(e){}
+  ACT.innerHTML="";HE.textContent="";ST.textContent="목소리 설정";
+  const L=koVoices();
+  SAY.textContent=L.length?`이 휴대폰에 한국어 목소리가 ${L.length}개 있어요.`:"이 휴대폰에서 고를 수 있는 한국어 목소리가 없어요. 휴대폰 설정 → 텍스트 음성 변환(TTS)에서 한국어 음성 데이터를 내려받으면 생겨요.";
+  const box=document.createElement("div");box.style.cssText="display:grid;gap:10px;width:100%";
+  const cur=pickVoice();
+  box.innerHTML=`${L.length?`<label style="display:grid;gap:4px;font-size:13px;color:var(--muted)">목소리<select id="vsVoice">${L.map((v,i)=>`<option value="${esc(v.name)}"${cur&&cur.name===v.name?" selected":""}>${esc(voiceLabel(v,i))}</option>`).join("")}</select></label>`:""}
+    <label style="display:grid;gap:4px;font-size:13px;color:var(--muted)">말하는 속도 <span id="vsRateV"></span><input type="range" id="vsRate" min="0.6" max="1.6" step="0.05" value="${VS.rate}"></label>
+    <label style="display:grid;gap:4px;font-size:13px;color:var(--muted)">목소리 높낮이 <span id="vsPitchV"></span><input type="range" id="vsPitch" min="0.5" max="1.8" step="0.05" value="${VS.pitch}"></label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="vsMute"${VS.mute?" checked":""}> 소리 없이 글자로만 대답하기</label>`;
+  ACT.appendChild(box);
+  const rv=()=>{$("#vsRateV").textContent=`(${(+$("#vsRate").value).toFixed(2)}배)`;$("#vsPitchV").textContent=+$("#vsPitch").value<0.9?"(낮게)":+$("#vsPitch").value>1.1?"(높게)":"(보통)"};rv();
+  const upd=()=>{if($("#vsVoice"))VS.name=$("#vsVoice").value;VS.rate=+$("#vsRate").value;VS.pitch=+$("#vsPitch").value;VS.mute=$("#vsMute").checked;saveVS();rv()};
+  box.addEventListener("input",upd);box.addEventListener("change",()=>{upd();if(!VS.mute)speak("안녕하세요, 꾸준 미션 음성 비서예요. 오늘도 힘내요!")});
+  btn("▶ 들어 보기",()=>{upd();const m=VS.mute;VS.mute=false;speak("안녕하세요, 꾸준 미션 음성 비서예요. 오늘도 힘내요!");VS.mute=m});
+  btn("완료",()=>{upd();ST.textContent="저장했어요";SAY.textContent=VS.mute?"이제 글자로만 대답해요.":"이 목소리로 대답할게요.";showMicBtn()},true);
+}
+function speak(t,then){
+  SAY.textContent=t;
+  try{
+    if(!window.speechSynthesis||VS.mute){then&&then();return}
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t.replace(/km/g,"킬로").replace(/(\d)m\b/g,"$1미터").replace(/\n/g," "));
+    u.lang="ko-KR";u.rate=VS.rate;u.pitch=VS.pitch;
+    const v=pickVoice();if(v)u.voice=v;
+    let done=false;const fin=()=>{if(done)return;done=true;then&&then()};
+    u.onend=fin;u.onerror=fin;setTimeout(fin,Math.min(15000,1500+t.length*120));
+    speechSynthesis.speak(u);
+  }catch(e){then&&then()}
+}
+
+/* ---------- 듣기 ---------- */
+function listen(){
+  if(!SR){open();ST.textContent="이 브라우저는 음성 인식을 지원하지 않아요";SAY.textContent="크롬(안드로이드) 또는 사파리(아이폰)에서 열어 주세요. 카카오톡·네이버 앱 안에서 열면 마이크가 안 될 수 있어요.";return}
+  try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  if(rec){try{rec.abort()}catch(e){}}
+  rec=new SR();rec.lang="ko-KR";rec.interimResults=true;rec.maxAlternatives=1;rec.continuous=false;
+  let final="";
+  rec.onstart=()=>{listening=true;P.classList.add("listening");ST.textContent=expectYes?"‘응’ 또는 ‘아니’라고 말해 주세요":"듣고 있어요… 말씀하세요";};
+  rec.onresult=e=>{let s="";for(const r of e.results){s+=r[0].transcript;if(r.isFinal)final=s}HE.textContent=s;};
+  rec.onerror=e=>{listening=false;P.classList.remove("listening");
+    ST.textContent=e.error==="not-allowed"||e.error==="service-not-allowed"?"마이크 권한이 꺼져 있어요":e.error==="no-speech"?"말소리를 듣지 못했어요":"다시 시도해 주세요";
+    if(window.__vAuto&&(e.error==="not-allowed"||e.error==="service-not-allowed")){window.__vAuto=false;ST.textContent="아래 버튼을 한 번 눌러 주세요";SAY.textContent="";}
+    else if(e.error==="not-allowed"||e.error==="service-not-allowed")SAY.textContent="브라우저 주소창 왼쪽 자물쇠 → 권한 → 마이크를 허용해 주세요.";
+    if(!expectYes)showMicBtn();};
+  rec.onend=()=>{listening=false;P.classList.remove("listening");
+    const t=(final||HE.textContent||"").trim();
+    if(t){ST.textContent="알아들었어요";handle(t)}else if(expectYes){ST.textContent="버튼을 눌러 저장하거나 취소해 주세요"}else{if(!/권한/.test(ST.textContent))ST.textContent="말소리를 듣지 못했어요";showMicBtn()}};
+  HE.textContent="";if(!expectYes){SAY.textContent="";ACT.innerHTML=""}
+  try{rec.start()}catch(e){}
+}
+function open(){P.hidden=false}
+function close(){P.hidden=true;expectYes=false;pendingSave=null;try{rec&&rec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function btn(label,fn,ghost){const b=document.createElement("button");b.type="button";b.className="btn"+(ghost?" ghost":"");b.textContent=label;b.onclick=fn;ACT.appendChild(b);}
+function showMicBtn(){ACT.innerHTML="";btn("🎤 다시 말하기",()=>{expectYes=false;pendingSave=null;listen()});btn("도움말",help,true);btn("🔊 목소리",settings,true)}
+function help(){ACT.innerHTML="";HE.textContent="";SAY.textContent="이렇게 말해 보세요.";const ul=document.createElement("ul");ul.className="vp-help";HELP.forEach(h=>{const li=document.createElement("li");li.textContent=h;ul.appendChild(li)});ACT.appendChild(ul);btn("🎤 말하기",listen)}
+
+$("#micFab").addEventListener("click",()=>{open();expectYes=false;pendingSave=null;listen()});
+$("#vClose").addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!P.hidden)close()});
+
+/* ---------- 숫자 읽기 (한글 숫자 포함) ---------- */
+const DIG={영:0,공:0,일:1,이:2,삼:3,사:4,오:5,육:6,륙:6,칠:7,팔:8,구:9};
+const NAT={한:1,하나:1,두:2,둘:2,세:3,셋:3,네:4,넷:4,다섯:5,여섯:6,일곱:7,여덟:8,아홉:9,열:10,스무:20,스물:20};
+function sino(s){ // 천오백 → 1500, 십이 → 12
+  let total=0,cur=0,num=0,any=false;
+  for(const ch of s){
+    if(ch in DIG){num=DIG[ch];any=true}
+    else if(ch==="십"){cur+=(num||1)*10;num=0;any=true}
+    else if(ch==="백"){cur+=(num||1)*100;num=0;any=true}
+    else if(ch==="천"){cur+=(num||1)*1000;num=0;any=true}
+    else if(ch==="만"){total+=((cur+num)||1)*10000;cur=0;num=0;any=true}
+    else return null;
+  }
+  return any?total+cur+num:null;
+}
+function norm(t){
+  let s=" "+t.replace(/,(?=\d{3})/g,"")+" ";
+  s=s.replace(/(\d+(?:\.\d+)?)\s*점\s*(\d+)/g,"$1.$2");
+  // 한글 숫자 + 점 + 한글 숫자 (예: 일점오 킬로)
+  s=s.replace(/([영공일이삼사오육칠팔구십백천만]+)점([영공일이삼사오육칠팔구]+)(?=\s*(킬로|키로|km|미터|m|k\b))/g,(m,a,b)=>{const x=sino(a);if(x==null)return m;return x+"."+[...b].map(c=>DIG[c]).join("")});
+  s=s.replace(/([영공일이삼사오육칠팔구십백천만]+)(?=\s*(킬로|키로|km|미터|m\b|분|시간|번|회|일\b|월))/g,(m,a)=>{const x=sino(a);return x==null?m:String(x)});
+  s=s.replace(/(스무|스물|열|한|하나|두|둘|세|셋|네|넷|다섯|여섯|일곱|여덟|아홉)(?:\s*(한|두|세|네|다섯|여섯|일곱|여덟|아홉))?(?=\s*(킬로|키로|km|시간|번|회))/g,(m,a,b)=>String(NAT[a]+(b?NAT[b]:0)));
+  s=s.replace(/(\d+(?:\.\d+)?)\s*(킬로|키로)\s*반/g,(m,a)=>String(+a+.5)+"km").replace(/(\d+)\s*시간\s*반/g,(m,a)=>a+"시간 30분");
+  return s.replace(/\s+/g," ");
+}
+
+/* ---------- 날짜 ---------- */
+function parseDate(s){
+  const t=today();let d=null,said="오늘";
+  if(/그저께|그제/.test(s)){d=addDays(t,-2);said="그저께"}
+  else if(/어제/.test(s)){d=addDays(t,-1);said="어제"}
+  else{let m=s.match(/(\d+)\s*일\s*전/);if(m){d=addDays(t,-+m[1]);said=m[1]+"일 전"}
+    else if((m=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/))){d=new Date(t.getFullYear(),+m[1]-1,+m[2]);if(d>t)d.setFullYear(d.getFullYear()-1);said=`${+m[1]}월 ${+m[2]}일`}
+    else if((m=s.match(/(?:지난\s*)?([월화수목금토일])요일/))){const w="일월화수목금토".indexOf(m[1]);let back=(t.getDay()-w+7)%7;if(back===0&&/지난/.test(s))back=7;d=addDays(t,-back);said=back?`${m[1]}요일`:"오늘"}
+    else if((m=s.match(/(?:^|\s)(\d{1,2})\s*일(?!\s*전)(?=\s|에|날|$)/))&&!/\d\s*일\s*(?:남|동안)/.test(s)){d=new Date(t.getFullYear(),t.getMonth(),+m[1]);if(d>t)d.setMonth(d.getMonth()-1);said=`${d.getMonth()+1}월 ${+m[1]}일`}}
+  return {date:ymd(d||t),said};
+}
+
+/* ---------- 운동 기록 읽기 ---------- */
+const SPORT=[
+  {k:"run",re:/달리기|달렸|뛰었|뛰고|뛴|러닝|런닝|조깅|트레드밀|런(?![치닝])|마라톤/g},
+  {k:"walk",re:/걷기|걸었|걸은|걷고|걸음|산책|워킹/g},
+  {k:"hike",re:/등산|산행|트레킹|둘레길|올레길/g},
+  {k:"bike",re:/자전거|사이클|싸이클|바이크|라이딩|평로라|로라|탔/g},
+  {k:"swim",re:/수영|스윔|헤엄/g}];
+const DKEYS=["run","walk","hike","bike","swim"];
+const PACE_RE=/(?:페이스|평균\s*페이스|키로당|킬로당|km당)\s*(\d+)\s*분\s*(?:(\d+)\s*초)?|(\d+)\s*분\s*(\d+)\s*초\s*(?:페이스)?/;
+function parseWorkout(raw){
+  const s=norm(raw.replace(/메모\s*(?:는|은|:)?\s*.+$/,"")).replace(PACE_RE," ");
+  let time=0,m;
+  const tm=s.match(/(\d+(?:\.\d+)?)\s*시간(?:\s*(\d+)\s*분)?/);if(tm)time=Math.round(+tm[1]*60+(+tm[2]||0));
+  else if((m=s.match(/(\d+)\s*분/)))time=+m[1];
+  const kws=[];for(const sp of SPORT){sp.re.lastIndex=0;let x;while((x=sp.re.exec(s)))kws.push({k:sp.k,i:x.index,e:x.index+x[0].length})}
+  kws.sort((a,b)=>a.i-b.i);
+  const qs=[];const qre=/(\d+(?:\.\d+)?)\s*(킬로미터|킬로|키로|km|k(?![a-z])|미터|m(?![a-z]))?/gi;let q;
+  while((q=qre.exec(s))){
+    const after=s.slice(q.index+q[0].length,q.index+q[0].length+3);
+    if(!q[2]&&/^\s*(분|시간|일|월|번|회|세트|개|주|년|요일|살|%|층|보|걸음)/.test(after))continue;
+    if(q[2]===undefined&&/(시간|분)\s*$/.test(s.slice(0,q.index)))continue;
+    const v=+q[1];if(!v)continue;
+    qs.push({v,u:q[2]?(/미터|^m$/i.test(q[2])?"m":"km"):"",i:q.index,e:q.index+q[0].length,bare:!q[2]});
+  }
+  const cuts=[];const cre=/[,!?]|\.(?!\d)|그리고|하고|했고|이고|고\s|랑\s|이랑|에다/g;let c;while((c=cre.exec(s)))cuts.push(c.index);
+  const clause=i=>cuts.filter(x=>x<i).length;
+  const out={run:0,walk:0,hike:0,bike:0,swim:0};
+  for(const x of qs){
+    const cl=clause(x.i),same=kws.filter(k=>clause(k.i)===cl);
+    const prev=same.filter(k=>k.e<=x.i).pop(), next=same.find(k=>k.i>=x.e);
+    let k=prev&&next?((x.i-prev.e)<=(next.i-x.e)+2?prev:next):(prev||next);
+    if(!k){ if(x.bare) continue; k=kws.filter(k=>k.e<=x.i).pop()||(x.u==="m"&&x.v>=100?{k:"swim"}:null); }
+    if(!k) continue;
+    if(x.bare&&!(k===prev&&x.i-prev.e<=3)&&!(k===next&&next.i-x.e<=3)) continue;
+    let v=x.v,key=k.k;
+    if(key==="swim"){ v=x.u==="km"?v*1000:x.u==="m"?v:(v<20?v*1000:v); v=Math.round(v); }
+    else { if(x.u==="m") v=v/1000; v=Math.round(v*100)/100; }
+    out[key]+=v;
+  }
+  const weight=/웨이트|근력|헬스|스쿼트|데드|벤치|근육 운동|홈트/.test(s);
+  const brick=/브릭|근전환/.test(s)||(out.run>0&&out.bike>0);
+  const pain=/통증|아파|아프|아픔|부상|쑤시|결려|저려|땡겨|당겨/.test(s);
+  return {...out,weight,brick,pain,time,memo:extractMemo(raw)};
+}
+function extractMemo(raw){
+  const m=raw.match(/메모\s*(?:는|은|:)?\s*(.+)$/);if(m)return m[1].trim();
+  const pm=norm(raw).match(PACE_RE);
+  const pace=pm?`페이스 ${pm[1]||pm[3]}'${String(pm[2]||pm[4]||0).padStart(2,"0")}"`:"";
+  raw=pm?norm(raw).replace(PACE_RE," "):raw;
+  const JOSA=/(으로|에서|에|을|를|은|는|이|가|도|로|랑|이랑|하고|와|과)$/;
+  const SPW=/^(달리기|러닝|런닝|조깅|런|마라톤|트레드밀|걷기|산책|워킹|걸음|등산|산행|트레킹|자전거|사이클|싸이클|바이크|라이딩|평로라|로라|수영|스윔|웨이트|근력|헬스|홈트|근력운동|브릭|근전환|운동|훈련)$/;
+  const DATEW=/^(오늘|어제|그제|그저께|지난|이번|\d+일|\d+월|[월화수목금토일]요일|전)$/;
+  const FILL=/^(진행|진행했어|진행했어요|진행함|했어|했어요|했음|했다|했고|함|해|해줘|줘|주세요|기록|기록해|기록해줘|저장|저장해|저장해줘|추가|추가해|추가해줘|넣어|넣어줘|부탁해|완료|완료했어|그리고|하고|뛰었어|뛰었고|뛰었다|뛰었음|뛰고|달렸어|달렸고|달렸다|달렸음|걸었어|걸었고|걸었다|걸었음|탔어|탔고|탔다|탔음|했지|다녀왔어|다녀왔고|돌았어|했습니다|올랐어|올랐다|킬로|키로|킬로미터|km|미터|m|분|시간|반|정도|쯤|약|총)$/i;
+  const keep=[];
+  for(const tok of norm(raw).trim().split(" ")){
+    if(!tok||/\d/.test(tok))continue;
+    const base=tok.replace(JOSA,"");
+    if(SPW.test(base)||SPW.test(tok)||DATEW.test(tok)||DATEW.test(base)||FILL.test(tok)||FILL.test(base))continue;
+    if(/^(진행|운동|훈련)?(했|해|함)/.test(tok)&&tok.length<=5)continue;
+    keep.push(tok);
+  }
+  keep.push(pace);
+  return keep.filter(Boolean).join(" ").replace(/^[,\s]+|[,\s]+$/g,"").trim();
+}
+function describe(w){
+  const a=[];for(const k of DKEYS)if(w[k])a.push(`${SPORTS[k].n} ${k==="swim"?w[k].toLocaleString()+"m":fmt(w[k],w[k]%1?2:0)+"km"}`);if(w.weight)a.push("웨이트");
+  let s=a.join(", ");if(w.time)s+=` (${w.time>=60?Math.floor(w.time/60)+"시간 ":""}${w.time%60?w.time%60+"분":""})`.replace(" )",")");if(w.pain)s+=" · 통증 있음";return s;
+}
+
+/* ---------- 질문에 답하기 ---------- */
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
+const SPK={run:{re:/달리기|달린|달렸|뛴|뛰었|뛰어|러닝|런닝|조깅|런(?![치닝])|마라톤/},walk:{re:/걷기|걸은|걸었|걸음|산책|워킹/},hike:{re:/등산|산행|트레킹|둘레길/},bike:{re:/자전거|사이클|싸이클|바이크|라이딩|로라|탄\s*거리|탔/},swim:{re:/수영|스윔|헤엄/},weight:{re:/웨이트|근력|헬스|홈트/},brick:{re:/브릭|근전환/}};
+const END=t=>{const x=t.replace(/[)\s]+$/,"");return t+(/[가-힣]$/.test(x)&&(x.charCodeAt(x.length-1)-0xAC00)%28?"이에요":"예요")};
+const NM=k=>k==="brick"?"브릭":SPORTS[k].n;
+const sportsIn=s=>Object.keys(SPK).filter(k=>SPK[k].re.test(s));
+const KM=(k,v)=>fmtU(k,v);
+const MDK=d=>`${d.getMonth()+1}월 ${d.getDate()}일`;
+function ansMission(){
+  renderMissions();
+  const el=$("#todayMission");if(!el)return "아직 미션을 불러오지 못했어요.";
+  const tag=(el.querySelector(".tm-tag")||{}).textContent||"",h=(el.querySelector(".tm-h")||{}).textContent||"",p=(el.querySelector("p")||{}).textContent||"",li=[...el.querySelectorAll(".tm-li li")].map(x=>x.textContent);
+  return `${tag.replace(/\s*✓$/,"")}: ${h?h+".":""}\n${li.length?li.join(", ")+".\n":""}${p}`;
+}
+function ansWeekMission(){
+  const wk=weekMissions(dayTotals(),weekStart(today()));
+  const L=wk.list.filter(x=>!x.skip).map(x=>`${x.n} ${SPORTS[x.k].count?x.val+"/"+x.target+"회":KM(x.k,x.val)+"/"+KM(x.k,x.target)}${x.done?" 완료":""}`);
+  const left=Math.round((addDays(wk.mon,6)-today())/864e5)+1;
+  return `이번 주 미션은 ${wk.total}개 중 ${wk.nDone}개 완료했어요.\n${L.join(", ")}.${wk.all?" 올클리어예요!":` 남은 ${left}일 동안 화이팅!`}`;
+}
+function ansLevel(){renderMissions();const c=$("#levelCard");if(!c)return "레벨 정보를 불러오지 못했어요.";
+  const lv=(c.querySelector(".lv-num")||{}).textContent,nm=(c.querySelector(".lv-name")||{}).textContent,st=[...c.querySelectorAll(".lv-stats b")].map(b=>b.textContent);
+  return `지금 ${lv} ${josa(nm,"이에요","예요")}. 주 연속 미션 ${st[0]||0}주, 일 연속 ${st[1]||0}일이에요.`}
+
+function periodOf(s){
+  const t=today(),Y=t.getFullYear(),M=t.getMonth();let m;
+  const P=(a,b,label,kind)=>({a,b:b>t?t:b,end:b,label,kind});
+  const yWord=/재작년/.test(s)?Y-2:/작년|지난\s*해|지난해|전년/.test(s)?Y-1:null;
+  if((m=s.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/))){let d=new Date(yWord||Y,+m[1]-1,+m[2]);if(d>t)d.setFullYear(d.getFullYear()-1);return P(d,d,MDK(d),"day")}
+  if(/오늘/.test(s))return P(t,t,"오늘","day");
+  if(/그저께|그제/.test(s)){const d=addDays(t,-2);return P(d,d,"그저께","day")}
+  if(/어제/.test(s)){const d=addDays(t,-1);return P(d,d,"어제","day")}
+  if((m=s.match(/(?:최근|지난)\s*(\d+)\s*(일|주|개월|달)/))){const n=+m[1],u=m[2];const a=u==="일"?addDays(t,-n+1):u==="주"?addDays(t,-7*n+1):new Date(Y,M-n,t.getDate()+1);return P(a,t,`최근 ${n}${u==="달"?"개월":u}`,"recent")}
+  if(/지난\s*주|저번\s*주|전\s*주|지난주/.test(s)){const a=addDays(weekStart(t),-7);return P(a,addDays(a,6),"지난주","week")}
+  if(/이번\s*주|금주|요번\s*주/.test(s)){const a=weekStart(t);return P(a,addDays(a,6),"이번 주","week")}
+  if(/지난\s*달|저번\s*달|전\s*달|지난달/.test(s)){const a=new Date(Y,M-1,1);return P(a,new Date(Y,M,0),`지난달(${a.getMonth()+1}월)`,"month")}
+  if(/이번\s*달|이달|금월|요번\s*달/.test(s))return P(new Date(Y,M,1),new Date(Y,M+1,0),`이번 달(${M+1}월)`,"month");
+  if((m=s.match(/(20\d\d)\s*년\s*(\d{1,2})\s*월/))||(m=s.match(/(?:^|\D)(\d{1,2})\s*월(?!\s*\d+\s*일)/))){
+    let yy=m.length>2?+m[1]:(yWord||Y),mm=m.length>2?+m[2]:+m[1];if(mm<1||mm>12)return null;
+    if(m.length<=2&&!yWord&&new Date(yy,mm-1,1)>t)yy--;
+    const a=new Date(yy,mm-1,1);return P(a,new Date(yy,mm,0),`${yy!==Y?yy+"년 ":""}${mm}월`,"month")}
+  if((m=s.match(/(20\d\d)\s*년/)))return P(new Date(+m[1],0,1),new Date(+m[1],11,31),`${m[1]}년`,"year");
+  if(yWord&&!/이맘때|같은\s*기간|이때|대비/.test(s))return P(new Date(yWord,0,1),new Date(yWord,11,31),`${yWord}년`,"year");
+  if(/올해|금년|이번\s*해|연간/.test(s))return P(new Date(Y,0,1),new Date(Y,11,31),`올해`,"year");
+  if(/최근|요즘|요새|근래/.test(s)){const a=addDays(t,-27);return P(a,t,"최근 4주","recent")}
+  return null;
+}
+function shiftPeriod(p,byYear){
+  if(byYear){const a=new Date(p.a),b=new Date(p.b);a.setFullYear(a.getFullYear()-1);b.setFullYear(b.getFullYear()-1);return {a,b,label:`작년 같은 기간`}}
+  if(p.kind==="week")return {a:addDays(p.a,-7),b:addDays(p.b,-7),label:p.b<p.end?"지난주 같은 요일까지":"그 전주"};
+  if(p.kind==="month"){const a=new Date(p.a.getFullYear(),p.a.getMonth()-1,1),last=new Date(p.a.getFullYear(),p.a.getMonth(),0);const b=p.b<p.end?new Date(a.getFullYear(),a.getMonth(),Math.min(p.b.getDate(),last.getDate())):last;return {a,b,label:p.b<p.end?`${a.getMonth()+1}월 같은 날짜까지`:`${a.getMonth()+1}월`}}
+  if(p.kind==="year"){const a=new Date(p.a.getFullYear()-1,0,1),b=new Date(p.b);b.setFullYear(b.getFullYear()-1);return {a,b,label:p.b<p.end?`${a.getFullYear()}년 같은 날짜까지`:`${a.getFullYear()}년`}}
+  const len=Math.round((p.b-p.a)/864e5)+1;return {a:addDays(p.a,-len),b:addDays(p.a,-1),label:`그 전 ${len}일`};
+}
+function statRange(a,b){
+  const D=dayTotals(),o={n:{weight:0,brick:0},max:{},days:0,rest:0,pain:[],wkDays:Array(7).fill(0)};
+  for(const k of DKEYS){o[k]=0;o.n[k]=0;o.max[k]=[0,null]}
+  for(let d=new Date(a);d<=b;d=addDays(d,1)){const t=D[ymd(d)];
+    if(!t||!t.any){o.rest++;continue}
+    o.days++;o.wkDays[d.getDay()]++;
+    for(const k of DKEYS){const v=t[k]||0;if(v>0){o[k]+=v;o.n[k]++;const mx=((t.max||{})[k]||0)/(k==="swim"?1000:1);if(mx>o.max[k][0])o.max[k]=[mx,new Date(d)]}}
+    if(t.weight)o.n.weight++;if(t.brick)o.n.brick++;if(t.pain)o.pain.push(new Date(d));}
+  return o;
+}
+function ansStats(s,ks,p){
+  const t=today();
+  if(!p)p={a:addDays(t,-27),b:t,end:t,label:"최근 4주",kind:"recent"};
+  const all=!ks.length, KS=all?sportsOn():ks, DK=KS.filter(k=>DKEYS.includes(k));
+  const o=statRange(p.a,p.b);
+  const lbl=p.b<p.end&&p.kind!=="recent"?p.label.replace(/\(.*\)/,"")+`(${MDK(p.b)}까지)`:p.label;
+  if(/비교|대비|보다|늘었|줄었|차이|많아|적어|좋아졌|나아졌|이맘때|같은\s*기간/.test(s)){
+    const byYear=/작년|지난\s*해|이맘때|전년/.test(s)&&p.kind!=="year",q=shiftPeriod(p,byYear),o2=statRange(q.a,q.b);
+    const cmp=DK.filter(k=>o[k]||o2[k]).map(k=>{const d=o[k]-o2[k],pc=o2[k]?Math.round(d/o2[k]*100):null;
+      return `${josa(NM(k),"은","는")} ${KM(k,o[k])}로 ${q.label}(${KM(k,o2[k])})보다 ${Math.abs(d)<0.05?"비슷해요":(d>0?KM(k,d)+" 늘었어요":KM(k,-d)+" 줄었어요")}${pc!=null&&Math.abs(d)>=0.05&&Math.abs(pc)<=300?` (${pc>0?"+":""}${pc}%)`:""}`});
+    if(KS.includes("weight")&&(o.n.weight||o2.n.weight))cmp.push(`웨이트는 ${o.n.weight}번, ${q.label} ${o2.n.weight}번이에요`);
+    cmp.push(`운동한 날은 ${o.days}일, ${q.label} ${o2.days}일이에요`);
+    return `${lbl} 비교예요.\n`+cmp.join(".\n")+".";
+  }
+  if(/가장|제일|최고|최장|최대|베스트|멀리|길게|많이\s*(한|뛴|탄|걸은)\s*날/i.test(s)){
+    if(!DK.length)return null;
+    return `${lbl} 한 번에 가장 길게 한 기록은 `+DK.map(k=>o.max[k][1]?`${NM(k)} ${KM(k,o.max[k][0])}(${MDK(o.max[k][1])})`:`${NM(k)} 기록 없음`).join(", ")+"이에요.";
+  }
+  if(/몇\s*(번|회|일|날)|횟수|며칠/.test(s)&&!/몇\s*(km|킬로|키로|미터)/.test(s)){
+    if(/쉬|쉰|휴식|안\s*한|못\s*한/.test(s))return `${lbl} 운동한 날은 ${o.days}일, 쉰 날은 ${o.rest}일이에요.`;
+    return `${lbl} 운동한 날은 ${o.days}일이에요. `+KS.map(k=>`${NM(k)} ${k==="weight"?o.n.weight:o.n[k]}번`).join(", ")+"이에요.";
+  }
+  if(/평균/.test(s)){const wks=Math.max(1,(Math.round((p.b-p.a)/864e5)+1)/7);
+    return `${lbl} 평균이에요.\n`+DK.map(k=>`${NM(k)} 한 번에 ${o.n[k]?KM(k,o[k]/o.n[k]):"-"}, 주당 ${KM(k,o[k]/wks)}`).join("\n")}
+  if(/쉰\s*날|쉬었|휴식|안\s*한\s*날/.test(s))return `${lbl} 운동한 날 ${o.days}일, 쉰 날 ${o.rest}일이에요.`;
+  const th=s.match(/(\d+(?:\.\d+)?)\s*(킬로미터|킬로|키로|km|미터|m)?[^\d]*(넘었|넘겼|넘어|채웠|돌파|이상|됐|되나|될까)/i);
+  if(th&&DK.length){const v=+th[1],isM=th[2]&&/미터|^m$/i.test(th[2]);
+    const K=DK.filter(k=>!(all&&k==="swim"&&!isM&&v>20));
+    return `${lbl} `+K.map(k=>{const x=k==="swim"&&isM?o[k]*1000:o[k],ok=x>=v-1e-9,u=k==="swim"&&isM?"m":"km";
+      return `${NM(k)} ${KM(k,o[k])} → ${ok?`${v.toLocaleString()}${u} 넘었어요!`:`${v.toLocaleString()}${u}까지 ${u==="m"?Math.round(v-x).toLocaleString()+"m":fmt(v-x,1)+"km"} 남았어요`}`}).join(", ")+".";}
+  const parts=KS.filter(k=>!all||(k==="weight"?o.n.weight:o[k]>0)).map(k=>k==="weight"?`웨이트 ${o.n.weight}번`:`${NM(k)} ${KM(k,o[k])} (${o.n[k]}번)`);
+  if(!parts.length)return `${lbl} 운동 기록이 없어요.`;
+  return `${lbl} ${parts.join(", ")}예요.${all&&p.kind!=="day"?` 운동한 날은 ${o.days}일이에요.`:""}`;
+}
+function ansLast(ks){
+  const D=dayTotals(),keys=Object.keys(D).sort().reverse(),K=ks.length?ks:["any"];
+  return K.map(k=>{const d=keys.find(x=>k==="any"?D[x].any:k==="weight"?D[x].weight:k==="brick"?D[x].brick:D[x][k]>0);
+    const name=k==="any"?"운동":NM(k);if(!d)return `${name} 기록은 아직 없어요`;
+    const dd=parseYmd(d),ago=Math.round((today()-dd)/864e5);
+    const v=DKEYS.includes(k)?` ${KM(k,D[d][k])}`:k==="any"?" "+DKEYS.filter(x=>D[d][x]>0).map(x=>`${NM(x)} ${KM(x,D[d][x])}`).concat(D[d].weight?["웨이트"]:[]).join(", "):"";
+    return `마지막 ${josa(name,"은","는")} ${MDK(dd)}(${ago===0?"오늘":ago===1?"어제":ago+"일 전"})${v}`}).map(END).join(".\n")+".";
+}
+const bSub=id=>{const h=id.split("-")[0];const m=h.match(/^y([a-z]+)\d{4}$/);return m?"y"+m[1]:h};
+function ansBadgeNext(s){
+  const D=dayTotals(),bb=badgeBook(D,missionHistory(D));
+  let L=bb.next.filter(n=>n.thr>0&&n.cur<n.thr);
+  const ks=sportsIn(s);if(ks.length)L=L.filter(n=>{const sub=bSub(n.id);return ks.some(k=>k==="weight"?sub==="wt":k==="brick"?sub==="brick":sub===k+"1"||sub===k+"T"||sub==="y"+k)});
+  L=L.sort((a,b)=>b.cur/b.thr-a.cur/a.thr).slice(0,3);
+  if(!L.length)return "가까운 배지를 찾지 못했어요.";
+  const v=(n,x)=>n.unit==="km"?fmt(x,x%1?1:0):Math.round(x).toLocaleString();
+  return `지금 받을 가능성이 가장 높은 배지예요 (진행률 기준).\n`+L.map((n,i)=>`${i+1}. ${n.ic} ${n.n} (${TIER_KO[n.tier]}) — 지금 ${v(n,n.cur)}${n.unit}, ${Math.round(n.cur/n.thr*100)}%. ${v(n,n.thr-n.cur)}${n.unit} 남았어요`).join("\n");
+}
+function ansBadgeGot(){
+  const D=dayTotals(),E=badgeBook(D,missionHistory(D)).earned;
+  if(!E.length)return "아직 받은 배지가 없어요. 첫 기록을 남기면 첫 배지를 받아요.";
+  const c={};E.forEach(e=>c[e.tier]=(c[e.tier]||0)+1);
+  return `지금까지 받은 배지는 ${E.length}개예요 (${["diamond","gold","silver","bronze"].filter(t=>c[t]).map(t=>`${TIER_KO[t]} ${c[t]}개`).join(", ")}).\n최근에 받은 배지는 `+E.slice(0,3).map(e=>`${e.ic} ${e.n}`).join(", ")+"이에요.";
+}
+function ansChallenge(){const L=challenges(dayTotals());if(!L.length)return "지금은 도전 미션이 없어요.";return "지금 도전 미션이에요.\n"+L.map(c=>`${c.txt} (지금 최고 ${c.u==="m"?Math.round(c.val).toLocaleString()+"m":c.u==="회"?c.val+"회":fmt(c.val,1)+"km"})`).join("\n")}
+function ansCoach(){
+  const c=coach(dayTotals()),bad=c.items.filter(i=>i.sev!=="good"),good=c.items.filter(i=>i.sev==="good");
+  if(!bad.length)return "최근 4주 기준으로 부족한 부분이 없어요. 지금처럼 꾸준히 하면 돼요.";
+  return `최근 기록으로 보면 채워야 할 부분은 이거예요.\n`+bad.slice(0,3).map((i,n)=>`${n+1}. ${i.t} (${i.figL} ${i.fig})`).join("\n")+(good.length?`\n잘하고 있는 점: ${good.map(i=>i.t).slice(0,2).join(", ")}.`:"");
+}
+function nextRace(){const td=ymd(today());const main=prof.race&&races.find(r=>r.id===prof.race.id&&r.date>=td);return main||[...races].filter(r=>r.date&&r.date>=td).sort((a,b)=>a.date.localeCompare(b.date))[0]}
+function ansRace(){const r=nextRace();if(!r)return "예정된 대회가 없어요. 대회 화면에서 대회를 추가해 보세요.";
+  const d=Math.round((parseYmd(r.date)-today())/864e5);return d===0?`오늘이 ${r.name} 날이에요! 화이팅!`:`${r.name}까지 ${d}일 남았어요. 약 ${Math.floor(d/7)}주예요.${r.target?` 목표는 ${r.target}이에요.`:""}`}
+function ansRaces(s){
+  const L=[...races].filter(r=>r.date).sort((a,b)=>b.date.localeCompare(a.date));if(!L.length)return "기록된 대회가 없어요.";
+  const td=ymd(today()),past=L.filter(r=>r.date<=td),fut=L.filter(r=>r.date>td).reverse();
+  if(/다음|예정|앞으로|남은/.test(s)&&fut.length)return `예정된 대회는 ${fut.length}개예요. `+fut.slice(0,3).map(r=>`${r.name} ${r.date.slice(0,4)}년 ${MDK(parseYmd(r.date))}`).join(", ")+"이에요.";
+  return `기록된 대회는 ${L.length}개예요 (지난 대회 ${past.length}개).`+(past.length?`\n최근 대회는 `+past.slice(0,3).map(r=>`${r.name}(${r.date.replace(/-/g,".")})${r.result?` 기록 ${r.result}`:""}`).join(", ")+"이에요.":"");
+}
+function ansPhotos(){const by={};photos.forEach(p=>{const y=photoYear(p);by[y]=(by[y]||0)+1});
+  return `사진은 모두 ${photos.length}장이에요.${photos.length?" "+Object.keys(by).sort().reverse().map(y=>`${y}${/\d/.test(y)?"년":""} ${by[y]}장`).join(", ")+"이에요.":""}`}
+function ansPool(){if(!has("swim"))return "수영을 하는 종목으로 고르지 않아서 수영장 정보가 없어요.";
+  const t=today(),p=prof.pool||{},no=nextOpenDay(t);
+  const dows=(p.closedDow||[]).map(d=>DOW_KO[d]+"요일").join("·"),mons=(p.closedMonths||[]).map(m=>m+"월").join("·");
+  return `${poolOpen(t)?"오늘은 수영장이 열어요.":`오늘은 수영장이 쉬어요.${no?` 다음은 ${MDK(no)}(${DOW_KO[no.getDay()]})에 열어요.`:""}`} ${dows||mons?`쉬는 날은 ${END(`${dows}${dows&&mons?", ":""}${mons?`${mons} 전체`:""}`)}.`:"정해진 휴장일은 없어요."}`}
+function ansLoad(){
+  const D=dayTotals(),t=today();let a=0;for(let i=0;i<7;i++)a+=LOAD(D[ymd(addDays(t,-i))]);
+  let c=0;for(let i=7;i<35;i++)c+=LOAD(D[ymd(addDays(t,-i))]);c/=4;const base=Math.max(c,PLAN_LOAD()),r=base?a/base:0;
+  return `최근 7일 운동량은 약 ${Math.round(a/60*10)/10}시간으로, 평소의 ${Math.round(r*100)}%예요. `+(r>=1.3?"많은 편이라 하루는 가볍게 쉬어 가는 게 좋아요.":r>=0.8?"적당한 수준이에요.":"평소보다 적어요. 이번 주에 조금 더 채워도 괜찮아요.");
+}
+function ansBestMonth(s,ks,p){
+  const K=ks.find(k=>DKEYS.includes(k)&&has(k))||distOn()[0];if(!K)return null;
+  const Y=today().getFullYear(),years=p&&p.kind==="year"?[p.a.getFullYear()]:[Y];
+  let best=[-1,0,0];for(const y of years){const mt=(monthTotals(y)[K])||[];mt.forEach((v,m)=>{if(v>best[0])best=[v,y,m]})}
+  return best[0]>0?`${best[1]}년 ${josa(NM(K),"을","를")} 가장 많이 한 달은 ${best[2]+1}월, ${KM(K,best[0])}예요.`:`${best[1]}년 ${NM(K)} 기록이 아직 없어요.`;
+}
+function ansWeekday(p){const t=today(),o=statRange(p?p.a:new Date(t.getFullYear(),0,1),p?p.b:t);
+  const order=[1,2,3,4,5,6,0].map(d=>[DOW_KO[d],o.wkDays[d]]).sort((a,b)=>b[1]-a[1]);
+  return `${p?p.label:"올해"} 운동을 가장 많이 한 요일은 ${order[0][0]}요일(${order[0][1]}일), 가장 적은 요일은 ${order[6][0]}요일(${order[6][1]}일)이에요.`}
+function ansPain(p){const t=today();p=p||{a:addDays(t,-27),b:t,label:"최근 4주"};const o=statRange(p.a,p.b);
+  return o.pain.length?`${p.label} 통증이 기록된 날은 ${o.pain.length}일이에요: ${o.pain.slice(-4).map(MDK).join(", ")}.`:`${p.label} 통증 기록은 없어요.`}
+function ansGoal(only){
+  const Y=YEAR(),mt=monthTotals(Y),t=today(),left=Math.max(1,Math.floor((new Date(Y,11,31)-t)/864e5)+1);
+  const K=(only?[only]:distOn()).filter(k=>(prof.annual||{})[k]);
+  if(!K.length)return "올해 목표 거리가 설정되어 있지 않아요. 설정에서 넣어 주세요.";
+  return "올해 목표 현황이에요.\n"+K.map(k=>{const tot=sum(mt[k]||[]),g=prof.annual[k],per=Math.max(0,g-tot)/(left/7);
+    return `${NM(k)} ${KM(k,tot)} / ${KM(k,g)} (${Math.round(tot/g*100)}%)${tot>=g?" 달성!":`, 남은 기간 주당 ${KM(k,per)}`}`}).join("\n");
+}
+
+/* 질문 이해: 먼저 특정 주제, 아니면 종목·기간으로 통계 */
+function ask(s){
+  const ks=sportsIn(s),p=periodOf(s);
+  if(/배지|뱃지|메달/.test(s)){
+    if(/받은|몇\s*개|모은|지금까지|획득한|땄|최근/.test(s)&&!/가능|확률|가까|곧|다음|남은|얼마나|쉬운|빨리/.test(s))return ansBadgeGot();
+    return ansBadgeNext(s);}
+  if(/도전\s*미션|도전/.test(s))return ansChallenge();
+  if(/(주간|이번\s*주|금주)\s*미션|미션\s*(현황|진행|몇\s*개|다\s*했)/.test(s))return ansWeekMission();
+  if(/오늘.*미션|미션.*(뭐|알려|있어)|오늘.*(뭐|뭘|무슨).*(해|하지|운동)|뭐\s*하지|뭐하지|뭘\s*해야/.test(s))return ansMission();
+  if(/레벨|경험치|연속|스트릭|점수/.test(s))return ansLevel();
+  if(/부족|약점|진단|보완|채워야|모자|뭐가\s*(문제|약)|개선|잘하고\s*있|뭘\s*더/.test(s))return ansCoach();
+  if(/과훈련|무리|피로|운동량|오버|너무\s*많이/.test(s))return ansLoad();
+  if(/수영장/.test(s))return ansPool();
+  if(/사진/.test(s))return ansPhotos();
+  if(/통증|아팠|부상|다친/.test(s))return ansPain(p);
+  if(/대회/.test(s)&&/지난|기록|결과|목록|몇\s*번|나간|참가|다음|예정|앞으로/.test(s)&&!/며칠|디데이|D-?day/i.test(s))return ansRaces(s);
+  if(/대회|디데이|D-?day|며칠\s*남|몇\s*주\s*남/i.test(s))return ansRace();
+  if(/목표/.test(s)&&!/주간|이번\s*주/.test(s))return ansGoal(ks.find(k=>DKEYS.includes(k))||null);
+  if(/요일/.test(s))return ansWeekday(p);
+  if(/(가장|제일|최고로).*(많이|많은).*달(?!리)|몇\s*월(에|이)?\s*(가장|제일)/.test(s))return ansBestMonth(s,ks,p);
+  if(/마지막|언제/.test(s)&&!p)return ansLast(ks);
+  if(/이번\s*주|주간|금주/.test(s)&&!/지난/.test(s)&&!/비교|보다|대비|몇\s*번|가장|평균/.test(s)&&!ks.length)return ansWeekMission();
+  if(ks.length||p||/얼마나|몇\s*(km|킬로|키로|번|회)|거리|합계|총|누적|평균|비교|가장|제일|최고|쉰\s*날|쉬었/.test(s))return ansStats(s,ks,p);
+  return null;
+}
+
+/* ---------- 저장 ---------- */
+async function doSave(){
+  const w=pendingSave;pendingSave=null;expectYes=false;ACT.innerHTML="";
+  if(!w)return;
+  if(!uref){speak("로그인 정보를 불러오지 못했어요. 잠시 후 다시 해 주세요.",showMicBtn);return}
+  const id=uid(),now=new Date().toISOString();
+  const doc={date:w.date,time:w.time||0,weight:w.weight,brick:w.brick&&has("run")&&has("bike"),pain:w.pain,memo:w.memo||"",src:"voice",createdAt:now,updatedAt:now};
+  for(const k of DKEYS)doc[k]=w[k]||0;
+  justSaved=Date.now();
+  try{const r=await settle(uref.collection("logs").doc(id).set(doc));lastVoiceId=id;
+    ST.textContent=r==="queued"?"기기에 저장 · 연결되면 올라가요":"저장했어요";
+    const off=DKEYS.filter(k=>w[k]&&!has(k)).map(k=>SPORTS[k].n);
+    setTimeout(()=>speak(`저장했어요! ${describe(w)}. 오늘도 수고했어요.${off.length?`\n${off.join(", ")}는 설정에서 고른 종목이 아니라 화면에 안 보일 수 있어요. 설정에서 종목을 켜 주세요.`:""}`,()=>{showMicBtn();btn("방금 기록 취소",undo,true)}),250);
+  }catch(e){speak("저장하지 못했어요. 잠시 후 다시 해 주세요.",showMicBtn)}
+}
+async function undo(){
+  if(!lastVoiceId){speak("취소할 음성 기록이 없어요.",showMicBtn);return}
+  try{await settle(uref.collection("logs").doc(lastVoiceId).delete());lastVoiceId=null;speak("방금 음성으로 저장한 기록을 지웠어요.",showMicBtn)}catch(e){speak("지우지 못했어요.",showMicBtn)}
+}
+function editInForm(){
+  const w=pendingSave;close();openSheet("log");
+  $("#fDate").value=w.date;
+  document.querySelectorAll("#fSports input[data-k]").forEach(i=>{const v=w[i.dataset.k];i.value=v?v:""});
+  $("#fTime").value=w.time||"";if($("#fWeight"))$("#fWeight").checked=w.weight;if($("#fBrick"))$("#fBrick").checked=w.brick;$("#fPain").checked=w.pain;$("#fMemo").value=w.memo||"";
+}
+
+/* ---------- 명령 처리 ---------- */
+function handle(t){
+  const s=t.replace(/\s+/g," ");
+  if(expectYes&&pendingSave){
+    if(/^(응|어|네|예|그래|좋아|저장|맞아|오케이|ok|okay|yes|웅)/i.test(s.trim())||/저장해|맞아|그래/.test(s)){doSave();return}
+    if(/아니|취소|틀렸|다시|노|no/i.test(s)){pendingSave=null;expectYes=false;speak("취소했어요. 다시 말씀해 주세요.",showMicBtn);return}
+  }
+  expectYes=false;
+  if(/도움말|뭘 할 수|무슨 말|어떻게 써|사용법/.test(s)){help();speak("이렇게 말해 보세요.");return}
+  if(/목소리|음성\s*(바꿔|변경|설정)|말\s*(빠르|느리)/.test(s)){settings();return}
+  if(/(방금|마지막).*(취소|지워|삭제)|기록.*(취소|지워)/.test(s)){undo();return}
+  const w=parseWorkout(s);
+  const has_=DKEYS.some(k=>w[k])||w.weight;
+  const asking=/\?|뭐야|뭐지|뭐해|뭘|알려|어때|어떻게|얼마|몇|남았|됐어\s*$|했나|했니|했지|있어\?|넘었|넘겼|채웠|보여|비교|언제|가장|제일|최고|평균|배지|미션|목표|대회|요일|맞아\?/.test(s)&&!/기록해|저장해|추가해|넣어/.test(s);
+  if(has_&&!asking){
+    const d=parseDate(s);
+    pendingSave={...w,date:d.date};expectYes=true;
+    ACT.innerHTML="";btn("✓ 저장",doSave);btn("고쳐서 저장",editInForm,true);btn("취소",()=>{pendingSave=null;expectYes=false;ST.textContent="취소했어요";SAY.textContent="";showMicBtn()},true);
+    speak(`${d.said} 기록으로 ${describe(w)}${w.memo?`, 메모는 “${w.memo}”`:""}, 저장할까요?`,()=>{if(expectYes&&!P.hidden&&SR)listen()});
+    return;
+  }
+  let a=null;try{a=ask(s)}catch(e){console.error(e);a=null}
+  if(a){ACT.innerHTML="";speak(a,showMicBtn);return}
+  if(has_){speak("기록할 내용이면 ‘기록해 줘’라고 붙여서 말해 주세요.",showMicBtn);return}
+  speak("잘 못 알아들었어요. 예를 들어 ‘오늘 걷기 5킬로 기록해 줘’ 또는 ‘오늘 미션 뭐야’라고 말해 보세요.",showMicBtn);
+}
+window.__voice={parseWorkout,parseDate,handle,norm,ask};
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+})();
+</script>
+
 </body>
 </html>
